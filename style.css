@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: radial-gradient(circle at center,
+            #211607,
+            #080808 75%);
+    color: white;
+    font-family: Georgia, serif;
+}
+
+.art-container {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 15px;
+    gap: 8px;
+}
+
+h1 {
+    color: #f5c542;
+    font-size: clamp(35px, 5vw, 55px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #c98b16;
+}
+
+p {
+    color: #d5c29b;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+#sunflower-art {
+    display: block;
+    width: min(94vw, 1100px);
+    height: min(64svh, 600px);
+    margin: 0 auto;
+    filter: drop-shadow(0 0 15px rgba(245, 184, 46, 0.25));
+    flex-shrink: 1;
+}
+
+#replay {
+    padding: 12px 28px;
+    border: 1px solid #e5b52c;
+    border-radius: 30px;
+    background: transparent;
+    color: #f5c542;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+}
+
+#replay:hover {
+    background: #e5b52c;
+    color: #080808;
+    box-shadow: 0 0 20px #e5b52c;
+}
+
+/* Petal animation */
+.petal {
+    opacity: 0;
+    animation: bloom 0.8s ease-out forwards;
+}
+
+@keyframes bloom {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Stem animation */
+.stem {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: grow 2s ease forwards;
+}
+
+@keyframes grow {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Leaves */
+.leaf {
+    opacity: 0;
+    animation: leafAppear 1s ease 1.5s forwards;
+}
+
+@keyframes leafAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Flower centers */
+.center {
+    opacity: 0;
+    animation: centerAppear 1s ease 1.2s forwards;
+}
+
+@keyframes centerAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Floating particles */
+.sparkle {
+    opacity: 0;
+    animation: sparkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: translateY(-15px);
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    .art-container {
+        padding: 12px 8px;
+        gap: 5px;
+    }
+
+    #sunflower-art {
+        width: 96vw;
+        height: 58svh;
+    }
+
+    #replay {
+        font-size: 13px;
+        padding: 10px 22px;
+    }
+}
