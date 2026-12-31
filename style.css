@@ -155,3 +155,15 @@ p {
         padding: 10px 22px;
     }
 }
+
+
+#welcome-voice {
+    padding: 12px 28px;
+    border: 1px solid #f5c542;
+    border-radius: 30px;
+    background: #f5c542;
+    color: #211607;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 5px;
+}

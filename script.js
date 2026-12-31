@@ -180,3 +180,42 @@ function buildArtwork() {
 replayButton.addEventListener("click", buildArtwork);
 
 buildArtwork();
+
+// Welcome voice message
+const welcomeButton = document.getElementById("welcome-voice");
+
+const welcomeMessage =
+    "Hello! Welcome to a little world of sunshine. " +
+    "May your days be filled with happiness, laughter, " +
+    "and beautiful moments. Happy New Year!";
+
+function playWelcomeMessage() {
+    window.speechSynthesis.cancel();
+
+    const message = new SpeechSynthesisUtterance(welcomeMessage);
+
+    message.lang = "en-IN";
+    message.rate = 0.85;
+    message.pitch = 1.15;
+    message.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const femaleVoice = voices.find(voice =>
+        /female|samantha|victoria|zira/i.test(voice.name)
+    );
+
+    if (femaleVoice) {
+        message.voice = femaleVoice;
+    }
+
+    window.speechSynthesis.speak(message);
+}
+
+// Play when the visitor clicks
+welcomeButton.addEventListener("click", playWelcomeMessage);
+
+// Try playing automatically when the website opens
+window.addEventListener("load", () => {
+    setTimeout(playWelcomeMessage, 1200);
+});
